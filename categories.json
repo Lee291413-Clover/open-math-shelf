@@ -1,0 +1,188 @@
+[
+  {
+    "id": "real",
+    "name": "实分析",
+    "color": "#1c795d",
+    "glyph": "∫"
+  },
+  {
+    "id": "complex",
+    "name": "复分析",
+    "color": "#3b6db7",
+    "glyph": "ℂ"
+  },
+  {
+    "id": "functional",
+    "name": "泛函分析",
+    "color": "#8152a6",
+    "glyph": "‖"
+  },
+  {
+    "id": "fourier",
+    "name": "傅里叶分析",
+    "color": "#c57430",
+    "glyph": "wave"
+  },
+  {
+    "id": "harmonic",
+    "name": "调和分析",
+    "color": "#bc5761",
+    "glyph": "wave2"
+  },
+  {
+    "id": "ode",
+    "name": "常微分方程",
+    "color": "#15726f",
+    "glyph": "ode"
+  },
+  {
+    "id": "pde",
+    "name": "偏微分方程",
+    "color": "#426799",
+    "glyph": "pde"
+  },
+  {
+    "id": "geometry",
+    "name": "流形与微分几何",
+    "color": "#7e589a",
+    "glyph": "geometry"
+  },
+  {
+    "id": "group",
+    "name": "群论",
+    "color": "#a26824",
+    "glyph": "group"
+  },
+  {
+    "id": "computing",
+    "name": "科学计算",
+    "color": "#4b6674",
+    "glyph": "computing"
+  },
+  {
+    "id": "analysis",
+    "name": "数学分析",
+    "color": "#237e71",
+    "glyph": "analysis"
+  },
+  {
+    "id": "asymptotic",
+    "name": "渐近分析",
+    "color": "#b0502d",
+    "glyph": "asymptotic"
+  },
+  {
+    "id": "algebra",
+    "name": "代数学",
+    "color": "#86609c",
+    "glyph": "algebra"
+  },
+  {
+    "id": "linear",
+    "name": "线性代数",
+    "color": "#306792",
+    "glyph": "linear"
+  },
+  {
+    "id": "topology",
+    "name": "拓扑学",
+    "color": "#257e7f",
+    "glyph": "topology"
+  },
+  {
+    "id": "algtop",
+    "name": "代数拓扑",
+    "color": "#b36b36",
+    "glyph": "algtop"
+  },
+  {
+    "id": "mathphys",
+    "name": "数学物理",
+    "color": "#a05367",
+    "glyph": "mathphys"
+  },
+  {
+    "id": "physics",
+    "name": "普通物理",
+    "color": "#3e6a99",
+    "glyph": "physics"
+  },
+  {
+    "id": "discrete",
+    "name": "离散数学",
+    "color": "#9a6629",
+    "glyph": "discrete"
+  },
+  {
+    "id": "quantum",
+    "name": "量子力学",
+    "color": "#435999",
+    "glyph": "physics"
+  },
+  {
+    "id": "solid",
+    "name": "凝聚态物理",
+    "color": "#207676",
+    "glyph": "physics"
+  },
+  {
+    "id": "mechanics",
+    "name": "经典力学",
+    "color": "#986231",
+    "glyph": "physics"
+  },
+  {
+    "id": "statphys",
+    "name": "统计物理",
+    "color": "#9b5c31",
+    "glyph": "physics"
+  },
+  {
+    "id": "probability",
+    "name": "概率论与随机过程",
+    "color": "#417864",
+    "glyph": "real"
+  },
+  {
+    "id": "field",
+    "name": "经典场论",
+    "color": "#80587d",
+    "glyph": "physics"
+  },
+  {
+    "id": "control",
+    "name": "控制理论",
+    "color": "#256789",
+    "glyph": "computing"
+  },
+  {
+    "id": "circuits",
+    "name": "微电子电路",
+    "color": "#884176",
+    "glyph": "computing"
+  },
+  {
+    "id": "qft",
+    "name": "量子场论",
+    "color": "#575799",
+    "glyph": "physics"
+  },
+  {
+    "id": "topoph",
+    "name": "拓扑物态",
+    "color": "#206876",
+    "glyph": "geometry"
+  },
+  {
+    "id": "papers",
+    "name": "论文与讲义",
+    "color": "#915433",
+    "glyph": "books"
+  },
+  {
+    "id": "cmstudy",
+    "name": "计算凝聚态",
+    "color": "#16685f",
+    "glyph": "computing"
+  }
+]

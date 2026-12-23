@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; font-src data: blob:; script-src 'unsafe-inline' file: 'self' 'wasm-unsafe-eval' blob:; worker-src blob:; connect-src blob: data:; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>数学图书馆</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23165749'/%3E%3Cpath stroke='white' stroke-width='3.5' d='M10 9v22M17 9v22M24 10l6 21'/%3E%3C/svg%3E">
+<style>%%STYLES%%</style>
+</head>
+<body>
+<button id="veil" hidden aria-label="收起菜单" data-do="close-nav"></button>
+<aside id="sidebar" aria-label="书库导航">
+<div class="brand">
+ <svg aria-hidden="true" viewBox="0 0 38 36"><g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.25"><path d="M2.4 5h6.3v26H2.4zM12.7 2.6h6.4V31h-6.4zM22 8.4l5.9-1.7 6.6 22.4-6 1.8z"/><path d="M3 11h4.4M13 25h5M24 14.5l4.9-1.4"/></g></svg>
+ <span>数学图书馆</span><button type="button" class="icon mobile" data-do="close-nav" data-icon="x" aria-label="关闭菜单"></button>
+</div>
+<nav id="primary"></nav>
+<div class="rule"></div>
+<div class="sect-heading">学科分类<button class="icon" data-do="new-cat" data-icon="plus" title="新增分类" aria-label="新增分类"></button></div>
+<nav id="subjects"></nav>
+<div id="decoration" aria-hidden="true"></div>
+<div class="sidefoot"><button data-do="manage"><span data-icon="database"></span>书库管理<span data-icon="right"></span></button></div>
+</aside>
+<main id="main">
+<div class="top">
+ <div class="heading"><button id="menu" class="icon mobile" data-do="open-nav" data-icon="menu" aria-label="展开书库导航"></button><h1 id="title">全部图书</h1><span id="count"></span></div>
+ <div class="actions">
+  <div class="search"><span data-icon="search"></span><input type="search" id="search" aria-label="在书库中搜索" placeholder="搜索书名、作者或分类" autocomplete="off" spellcheck="false"><kbd>/</kbd><button class="icon" hidden data-do="clear" data-icon="x" aria-label="清空搜索"></button></div>
+  <button class="btn outline" data-do="import" id="importBtn"><span data-icon="upload"></span>导入 PDF</button>
+  <button class="btn solid" data-do="new" id="newBtn" aria-label="添加图书"><span data-icon="plus"></span><span>添加图书</span></button>
+ </div>
+</div>
+<div class="tools">
+ <div role="group" aria-label="阅读状态" id="filters"></div>
+ <div class="views">
+  <button class="secondary" id="order" data-do="sort" aria-haspopup="menu" aria-expanded="false"></button>
+  <div class="divider"></div>
+  <div class="modes"><button class="icon" id="grid" data-do="grid" data-icon="grid" aria-label="封面视图" title="封面视图"></button><button class="icon" id="list" data-do="list" data-icon="list" aria-label="列表视图" title="列表视图"></button></div>
+ </div>
+</div>
+<div class="results" hidden id="search-label"></div>
+<section id="shelf" aria-label="书架"></section>
+<section id="empty" hidden></section>
+<div class="drophelp" id="bottom"><span data-icon="file"></span>点封面阅读，点书名看详情。可拖入 PDF 或封面图片。</div>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<dialog id="reader" aria-label="阅读 PDF"></dialog>
+<dialog id="ask" aria-labelledby="askTitle"></dialog>
+<div id="popup" popover="manual" role="menu"></div>
+<div class="toast" popover="manual" role="status" id="toast"></div>
+<div id="drag-hint" hidden><span data-icon="upload"></span>松开以导入 PDF</div>
+<input id="importFiles" type="file" hidden multiple accept=".pdf,application/pdf">
+<input id="restoreFile" type="file" hidden accept=".zip,application/zip">
+<noscript>请用启用 JavaScript 的浏览器打开这个本地书架。</noscript>
+<script type="application/json" id="holdings">%%HOLDINGS%%</script>
+<script type="application/json" id="base">%%BOOKS%%</script>
+<script type="application/json" id="art">%%ART%%</script>
+<script id="pdfpack" type="application/octet-stream">%%PDFPACK%%</script>
+<script>%%FFLATE%%</script>
+<script>
+'use strict';
+%%SCRIPT%%
+</script>
+</body>
+</html>
