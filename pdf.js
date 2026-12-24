@@ -17,7 +17,7 @@ async function startEngine(){
  let worker,url;
  try{
   url=blobURL(standalone);
-  worker=new Worker(url,{name:'数学图书馆'});
+  worker=new Worker(url,{name:'图书馆'});
   const ready=await new Promise(resolve=>{
    const timeout=setTimeout(()=>resolve(false),4500);
    worker.onmessage=e=>{if(e.data?.action==='ready'){clearTimeout(timeout);resolve(true)}};

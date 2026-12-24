@@ -51,7 +51,7 @@ function colorFor(b){let n=0;const colors=['#254f49','#873f38','#254862','#68513
 function bookPic(b){return b.custom||assets[b.ref]?.img||''}
 function jacket(b){
  let src=bookPic(b);
- return `<span class="jacket">${src?`<img draggable="false" alt="${esc(b.zh||b.title)}封面" src="${esc(src)}">`:`<span class="typographic" style="--cover:${colorFor(b)}">${waves()}<span><strong>${esc(b.zh||b.title||'未命名')}</strong><small>${esc(b.author)}</small></span><em>${esc(b.pending?'书名待核':b.zh&&b.title?b.title:subject(b.cats[0])?.name||'数学图书馆')}</em></span>`}</span>`
+ return `<span class="jacket">${src?`<img draggable="false" alt="${esc(b.zh||b.title)}封面" src="${esc(src)}">`:`<span class="typographic" style="--cover:${colorFor(b)}">${waves()}<span><strong>${esc(b.zh||b.title||'未命名')}</strong><small>${esc(b.author)}</small></span><em>${esc(b.pending?'书名待核':b.zh&&b.title?b.title:subject(b.cats[0])?.name||'图书馆')}</em></span>`}</span>`
 }
 function categoryChip(c){return `<span class="chip" style="--cat:${c.color}"><i></i>${esc(c.name)}</span>`}
 function glyph(c){return `<span class="glyph" aria-hidden="true" style="--cat:${c.color}">${icon(['real','complex','functional','ode','pde','geometry','group','computing'].includes(c.id)?c.id:c.glyph)}</span>`}

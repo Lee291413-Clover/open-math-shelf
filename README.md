@@ -1,4 +1,4 @@
-# Open Math Shelf · 离线数学图书馆
+# 图书馆
 
 [下载单文件 HTML](https://github.com/Lee291413-Clover/open-math-shelf/releases/latest/download/OpenShelf.html)，保存后用新版 Chrome 或 Edge 打开。点击「添加图书」录入双语书名、选择多个分类或导入本地 PDF。点击封面阅读，点击书名管理笔记。
 

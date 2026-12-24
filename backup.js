@@ -27,7 +27,7 @@ function isoDay(){
  const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
 }
 function mdList(s,full){
- const lines=['# 数学图书馆','','共 '+s.books.length+' 本，按 '+s.cats.length+' 个分类排列。同书跨分类时共用一份记录。',''];
+ const lines=['# 图书馆','','共 '+s.books.length+' 本，按 '+s.cats.length+' 个分类排列。同书跨分类时共用一份记录。',''];
  for(const c of s.cats){
   lines.push('## '+md(c.name),'','| 封面 | 中文书名 | English title | 作者 |'+(full?' 进度 |':''),'| --- | --- | --- | --- |'+(full?' --- |':''));
   const seq=c.id==='complex'?['freitag','stein-complex','rudin','needham','kodaira']:[];
@@ -68,12 +68,12 @@ async function exportLibrary(full){
   const archive=buildZip();
   const manifest={format:'mathshelf/1',saved:new Date().toISOString(),data:s};
   if(full)archive.put('library.json',fflate.strToU8(JSON.stringify(manifest)));
-  archive.put('数学图书馆.md',fflate.strToU8(mdList(s,full)));
+  archive.put('图书馆.md',fflate.strToU8(mdList(s,full)));
   for(const b of s.books){
    if(bookPic(b))archive.put('covers/'+b.id+'.jpg',decode64(bookPic(b).split(',')[1]));
    if(full&&b.file){$('.busy .helper').textContent=b.file.name;await archive.file('pdf/'+b.id+'.pdf',await pdfFor(b.id))}
   }
-  const result=archive.end();saveFile(result,(full?'数学图书馆-完整备份-':'数学图书馆-双语书单-')+isoDay()+'.zip');
+  const result=archive.end();saveFile(result,(full?'图书馆-完整备份-':'图书馆-双语书单-')+isoDay()+'.zip');
   say(full?'完整备份已生成。':'双语书单已生成。')
  }finally{locked=false;manage()}
 }
