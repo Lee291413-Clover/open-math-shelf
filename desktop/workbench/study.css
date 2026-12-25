@@ -1,0 +1,305 @@
+/* 阅读器和笔记共用原书架的字形、纸色与深绿。 */
+:root{--wb-dark:#1c5547;--wb-dim:#63736c;--wb-border:#dbe4de;--wb-pale:#edf4ef}
+#reader{--wb-toc:min(302px,24vw);--wb-pane:clamp(355px,30vw,520px)}
+#reader .readerbar{gap:9px;padding:9px 14px}
+#reader .readerbar .rright{flex:0 0 auto;gap:4px}
+#reader .readerbar .readername{flex:1 1 auto}
+#reader .readerbar .pagecount{margin-right:clamp(3px,3vw,70px)}
+#reader .readername>div{max-width:25vw}
+#wbConnect{font-weight:600;color:#155946;gap:12px;display:flex;align-items:center}
+#wbConnect:before{content:"";display:none}
+.wbSignal{display:inline-block;width:8px;height:8px;background:#a7814d;border-radius:50%;box-shadow:0 0 0 3px #f4eadd;flex-shrink:0}
+.wbSignal.live{background:#248763;box-shadow:0 0 0 3px #d9efe5}
+#wbConnect .wbSignal{margin:0 6px}
+.wbTools,.wbTabs,.wbFlex,.wbActions,.wbSendRow,.wbChatTop,.wbProvider,.wbPopHead,.wbSeg{display:flex;align-items:center;gap:7px}
+.wbTools{border-left:1px solid var(--rule);padding-left:9px;gap:3px;flex-shrink:0}
+.wbB,.wbState,#wbPin{font:500 13px/1.4 var(--sans);border-radius:7px;padding:7px 9px;gap:6px;color:#40564e;min-height:30px}
+.wbB .i,.wbState .i{width:16px;height:16px}
+.wbB:hover,.wbState:hover{background:#eaf0ea;color:#164b3c}
+.wbB.wbOnly{padding:5px;width:30px;min-width:30px;height:30px}
+.wbB.wbOn,.wbB.wbSoft,.wbSoft{color:#135a46!important;background:#e0efe6;font-weight:600}
+.wbB.wbGreen,.wbB.wbSend{background:var(--wb-dark);color:white!important}
+.wbB.wbSend{width:33px;height:33px;border-radius:11px}
+.wbB.wbGreen:hover,.wbB.wbSend:hover{background:#103e34}
+.wbB.wbRed{color:#994631}
+#wbCount{padding:3px 6px;font-size:12px;min-height:22px}
+#wbCount .i{width:14px;height:14px}
+.wbResize{width:5px;position:relative;cursor:col-resize;background:#dce2dc;touch-action:none;flex-shrink:0}
+.wbResize:hover,.wbResize:active{background:#77a496}
+.wbResize:before{content:"";position:absolute;top:48%;height:38px;width:2px;left:1px;background:#99aaa1}
+#outline{width:var(--wb-toc);max-width:42vw}
+#outline[hidden]+.wbLeft{display:none}
+#pageArea{min-width:0}
+#wbPin{position:absolute;right:13px;top:16px;background:#f3fbf6;box-shadow:0 2px 8px #0d43332b;color:var(--wb-dark);border:1px solid #b7d3c3;font-weight:650;z-index:3}
+#wbPin .i{width:15px;height:15px}
+#reader.wbPick #sheet,#reader.wbPick #sheet *{cursor:crosshair;touch-action:none;user-select:none}
+.wbMark{position:absolute;z-index:3;outline:2px solid #148364;background:#289c8121;box-shadow:0 0 0 2px #ffffff99;pointer-events:none;border-radius:3px}
+.wbFloater{position:fixed;display:flex;z-index:10;align-items:center;background:#fffefa;box-shadow:0 4px 24px #152a2540;border:1px solid var(--wb-border);border-radius:10px;max-width:calc(100vw - 16px);padding:4px;flex-wrap:wrap}
+.wbFloater .wbB{color:#175946;font-weight:550;padding:7px 9px}
+.wbPane{display:flex;flex-direction:column;width:var(--wb-pane);max-width:min(64vw,calc(100vw - 270px));min-width:310px;flex-shrink:0;background:#fffefa;color:#23352e;overflow:hidden;font-size:14px;line-height:1.6;position:relative}
+.wbTabs{padding:10px 12px;border-bottom:1px solid var(--wb-border);gap:3px;flex-shrink:0}
+.wbTabs>span,.wbSendRow>span{flex:1}
+.wbTabs .wbB{font-size:14px;font-weight:550}
+.wbTabs .wbOnly{color:#6c7872}
+#wbBody{min-height:0;flex:1;display:flex;flex-direction:column}
+.wbChatTop{justify-content:space-between;padding:12px 15px 10px}
+.wbSeg{border-radius:9px;gap:2px;background:#eef1ec;padding:3px}
+.wbSeg .wbB{min-height:25px;padding:4px 12px;font-weight:620;font-size:13px}
+.wbSeg .wbChosen{background:white;color:var(--wb-dark);box-shadow:0 1px 4px #264b3b1c}
+.wbState{margin-left:auto;font-size:12px;color:#577169;gap:8px;padding:6px 4px}
+#wbTalk,.wbScroller{flex:1;min-height:0;overflow:auto;padding:6px 17px 15px;scrollbar-width:thin;scrollbar-color:#c0cec4 transparent;overscroll-behavior:contain}
+#wbTalk{display:flex;flex-direction:column;gap:13px;align-items:stretch}
+#wbTalk>*{flex-shrink:0}
+.wbWelcome{text-align:center;max-width:330px;margin:auto;padding:20px 2px;color:var(--wb-dim)}
+.wbStar{display:grid;place-items:center;margin:0 auto 16px;width:46px;height:46px;border-radius:15px;color:var(--wb-dark);background:#e7f1e9}
+.wbStar .i{width:25px;height:25px}
+.wbWelcome h3{font-size:17px;color:#214f42;font-weight:600;margin-bottom:9px}
+.wbWelcome p{font-size:13px;line-height:1.8;margin-bottom:19px}
+.wbWelcome .wbB{display:flex;border:1px solid var(--wb-border);margin:8px auto;padding:8px 14px;font-weight:450}
+.wbComposer{margin:4px 14px 0;background:white;box-shadow:0 2px 10px #134e3c0b;border:1px solid #d0ddd3;border-radius:14px;overflow:hidden;flex-shrink:0}
+.wbComposer:focus-within{border-color:#6e9b8c;box-shadow:0 0 0 2px #427e6d13}
+#wbTag{background:#f2f6f1;padding:4px 8px 4px 13px;color:#4b665a;font-size:12px;max-height:136px;overflow:auto}
+#wbTag b{font-weight:650;white-space:nowrap;color:var(--wb-dark)}
+#wbTag .wbFlex{flex-wrap:nowrap}
+#wbChap,.wbSelected>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:1}
+.wbSelected{display:flex;align-items:center;gap:6px;color:#225a4b;background:#deede2;border-radius:5px;padding-left:6px;margin:3px 0}
+#wbPrompt,.wbInput,.wbPopup input,.wbPopup select,.wbPopup textarea,.wbPane textarea,.wbPane select{color:#273e37;background:#fff;border:1px solid #d1ded5;border-radius:8px;width:100%;padding:9px 11px;line-height:1.55;outline:none;font-size:14px;resize:vertical;min-width:0}
+.wbPopup select option{padding:5px 6px}
+#wbPrompt{border:0;display:block;resize:none;min-height:67px;max-height:160px;padding:11px 13px}
+.wbSendRow{padding:2px 9px 9px;gap:1px}
+.wbSendRow .wbB:not(.wbSend){font-size:12px;padding:6px 7px}
+.wbFine{font-size:11px;color:#698078;text-align:center;line-height:1.55;padding:8px 12px 10px}
+.wbExchange{padding-bottom:12px;border-bottom:1px solid #e3e9e2}
+.wbExchange.wbFocus{background:#f2f7f2}
+.wbJump{color:var(--wb-dim);font-size:11.5px;padding:4px 0 6px;gap:4px}
+.wbJump .i{width:13px;height:13px}
+.wbQuestion{border-radius:12px 12px 2px 12px;padding:10px 13px;line-height:1.65;background:#e7f1ea;font-size:14px;margin:4px 0 12px auto;overflow-wrap:anywhere;width:fit-content;max-width:96%;white-space:pre-wrap}
+.wbRich,.wbRaw{line-height:1.85;font-size:14px;color:#263b34;overflow-wrap:anywhere;max-width:100%;user-select:text}
+.wbRaw{white-space:pre-wrap}
+.wbRich h1,.wbRich h2,.wbRich h3,.wbRich h4{font-size:1.12em;line-height:1.55;font-weight:640;margin:.9em 0 .35em}
+.wbRich h1{font-size:1.35em}
+.wbRich h2{font-size:1.22em}
+.wbRich p,.wbRich ul,.wbRich ol,.wbRich blockquote,.wbRich pre{margin:.3em 0 .9em}
+.wbRich ul,.wbRich ol{padding-left:1.35em}
+.wbRich blockquote{border-left:3px solid #9dbdaf;padding:2px 12px;background:#f4f7f3}
+.wbRich pre,.wbRich table{overflow-x:auto;display:block;background:#f3f6f2;padding:10px;border-radius:6px;font-size:13px}
+.wbRich td,.wbRich th{border-bottom:1px solid #d3dfd6;padding:4px;text-align:left}
+.wbRich .katex-display{overflow-x:auto;overflow-y:hidden;padding:6px 0}
+.wbRich .katex{font-size:1.13em;margin-inline:.12em}.wbRich .katex-display>.katex{margin-inline:0}
+.wbRich .katex svg{display:inline;flex:none}
+.wbActions{gap:2px;flex-wrap:wrap}
+.wbActions .wbB{font-size:12px;color:#506b61;padding:4px 6px}
+.wbWaiting{color:#477665;font-size:12px}
+.wbPopup{width:min(500px,calc(100vw - 24px));font-size:14px;background:#fffefa}
+.wbPopHead{display:flex;justify-content:space-between;position:sticky;top:0;background:#fffefa;z-index:1;border-bottom:1px solid var(--wb-border);font-size:16px;padding:14px 19px}
+.wbPopBody{padding:16px 20px 19px;line-height:1.7;overflow-wrap:anywhere}
+.wbPopBody hr,.wbScroller hr{border:0;border-top:1px solid var(--wb-border);margin:15px 0}
+.wbProvider{gap:6px;padding:12px 0}
+.wbProvider>div{flex:1}
+.wbProvider small,.wbSub,.wbLabel{display:block;color:var(--wb-dim);font-size:12.5px;line-height:1.7}
+.wbLabel{font-size:13px;color:#274a3e;font-weight:650;margin:12px 0 5px}
+.wbSub{margin:6px 0 10px}
+.wbFlex{flex-wrap:wrap}
+.wbPopup .wbInput,.wbPopup select{margin:6px 0}
+#wbRefPage{width:75px}
+#wbStatusMsg{color:#9c5126;font-size:13px}
+.wbListItem{display:flex;width:100%;gap:9px;white-space:normal;text-align:left;justify-content:flex-start;padding:10px;line-height:1.6;border-bottom:1px solid #e8ede8;overflow-wrap:anywhere}
+.wbListItem>span{min-width:0}
+#reader .wbTools .wbB.wbOn{background:#e2efe7}
+@media(max-width:1190px){#reader .readerbar .pagecount{margin-right:0}.wbTools{padding-left:6px}.wbTools .wbB{padding:6px 7px}.wbTools .wbB:nth-child(1) span{display:none}}
+@media(max-width:995px){.wbTools .wbB span{display:none}.wbTools .wbB .i{width:19px;height:19px}#reader .readername>div{max-width:22vw}#reader .readerbar .row{gap:1px}}
+@media(max-width:760px){
+ #reader .readerbar{display:grid;grid-template-columns:1fr auto;padding:7px 10px}
+ #reader .readername{grid-column:1/2;border:0;padding:0}
+ #reader .readername>div{max-width:33vw}
+ #reader .wbTools{grid-row:1;grid-column:2/3;justify-content:end}
+ #reader .readerbar .pagecount{grid-column:1/2;grid-row:2}
+ #reader .readerbar .rright{grid-column:2/3;grid-row:2}
+ #reader .readerbar .rright [data-do=exit-reader]{display:none}
+ #reader .readspace{position:relative}
+ .wbPane{position:absolute;z-index:7;right:0;top:0;height:100%;width:min(400px,100%);max-width:100%;min-width:0;box-shadow:-5px 0 25px #1b392c20}
+ .wbResize{display:none}
+ #outline{max-width:85%;width:min(320px,85%);top:0;bottom:0}
+ #wbCount span,.readerfoot .progress{display:none}
+ .wbTools .wbB{padding:6px 8px}
+}
+
+
+.wbNoteFilters .wbB{flex:1}
+#wbSearchNotes{margin:12px 0}
+.wbNoteCard{padding:13px 1px 15px;border-bottom:1px solid #e4ebe5;text-align:left;white-space:normal;display:block;width:100%;border-radius:0;overflow-wrap:anywhere}
+.wbNoteCard b,.wbNoteCard small,.wbNoteCard p{display:block;margin-bottom:6px}
+.wbNoteCard p{line-height:1.65;font-size:13px;color:#53665c;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.wbNoteCard small,#wbSaved{font-size:11px;color:#637a6d}
+#wbSaved{margin-right:auto}
+.wbEditorHead{padding:9px 12px}
+.wbNoteRefs{display:flex;align-items:center;gap:5px;padding:4px 15px;overflow:auto;max-height:95px;flex-wrap:wrap}
+.wbNoteRefs .wbB{max-width:100%;font-size:12px;padding:4px 7px}
+.wbNoteRefs .wbB span{overflow:hidden;text-overflow:ellipsis}
+.wbEditor{display:flex;flex-direction:column;gap:10px;padding:14px 17px}
+.wbEditor>*{flex-shrink:0}
+.wbNoteTitle{font-size:18px;line-height:1.55;overflow-wrap:anywhere}
+#wbNoteTitle{font-weight:600}
+#wbNoteText{flex:1;resize:none;min-height:160px;line-height:1.85}
+.wbFootTools{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #d9e3d9;padding:10px 15px}
+.wbWordHead,.wbDoc{display:flex;gap:9px;align-items:center;border-bottom:1px solid #dde6df;padding:10px 0}
+.wbWordHead{margin-bottom:15px}
+.wbWordHead .i{color:#2d61a0;width:27px;height:27px}
+.wbWordHead small{display:block;color:#647770}
+.wbDoc button:first-child{flex:1;justify-content:flex-start;min-width:0;padding:4px 0;overflow-wrap:anywhere;text-align:left;white-space:normal}
+.wbDoc button:first-child .i{color:#235a99}
+.wbDocOps{margin-top:9px}
+.wbCompare{white-space:pre-wrap;max-height:220px;overflow:auto;background:#f0f4ef;padding:10px;border-radius:8px;font:14px/1.7 var(--sans)}
+
+.wbScopeBar{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:4px 16px 7px}
+.wbScopeBar .wbScopeButton{font-size:12px;font-weight:600;color:#185e4f;min-height:24px;padding:3px 6px}
+.wbScopeButton .i,.wbEvidence .i{width:14px;height:14px;flex-shrink:0}
+.wbScopeButton:after{content:"";width:5px;height:5px;border-right:1.4px solid currentColor;border-bottom:1.4px solid currentColor;transform:translateY(-2px) rotate(45deg);margin-left:2px}
+.wbScopeList{display:grid;gap:8px;margin:13px 0}
+.wbScopeChoice{background:white;text-align:left;white-space:normal;display:block;padding:11px 14px;font-size:14px;color:var(--wb-dark);border:1px solid var(--wb-border);border-radius:10px;width:100%;line-height:1.6}
+.wbScopeChoice b{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.wbScopeChoice small{display:block;margin-top:3px;color:#596e65;font-size:12.5px;line-height:1.65}
+.wbScopeChoice[aria-pressed=true],.wbScopeChoice:hover,.wbScopeButton:hover{border-color:#83b6a4;background:#eff7f1}
+.wbEvidence{display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:6px;padding:6px 9px;color:#396654;background:#f2f6f1;border-radius:8px;font-size:12px;line-height:1.5;margin:8px 0;max-width:100%;white-space:normal}
+.wbEvidence:hover{background:#e4f0e8}
+.wbRich .wbCitation{display:inline;padding:0;vertical-align:baseline;font:inherit;color:#166450;border-radius:0;text-decoration:underline;text-decoration-color:#85a99b;text-underline-offset:3px}
+.wbRich .wbCitation:hover{background:#eaf3ec}
+
+/* 从回答中指定某一步，书页选区独立保留。 */
+.wbAnswer ::selection,.wbAnswer::selection{background:#cbe6d8;color:#153f34}
+.wbCanPick .katex{cursor:pointer;border-radius:3px}
+.wbCanPick .katex:hover,.wbCanPick .wbPickedMath{background:#deefe5}
+#wbPickReply{position:fixed;z-index:12;padding:8px 12px;box-shadow:0 3px 14px #0e382b38;border:1px solid #fff9;font-weight:550;white-space:nowrap}
+.wbReply{border-left:3px solid #78a994;border-radius:3px 7px 7px 3px;background:#f2f6f2;padding:4px 8px 6px 10px;margin:3px 0 6px;color:#466458;overflow:hidden;font-size:12px}
+.wbReply .wbFlex{justify-content:space-between;gap:2px}
+.wbReplySource{display:flex;gap:5px;align-items:center;font-size:12px;color:#266550;font-weight:600;line-height:1.65;padding:2px 0}
+.wbReplySource .i{width:14px;height:14px}
+.wbReplySource:hover{text-decoration:underline}
+.wbReply .wbExcerpt{white-space:pre-wrap;max-height:min(8em,14vh);overflow:auto;font-size:13px;line-height:1.65;color:#3e594e;scrollbar-width:thin}
+.wbReply .katex-display{margin:0;padding:4px 0;white-space:normal}
+#wbReply .wbReply{margin:7px 10px 0;padding-top:2px}
+#wbReply .wbExcerpt{max-height:clamp(34px,9vh,84px)}
+#wbReply .wbOnly{height:24px;min-height:24px;width:24px;min-width:24px}
+#wbReply .wbOnly:hover{background:#dfeae1}
+
+.wbLocal{margin:18px 0 10px;padding:14px 16px;border-radius:12px;color:#224f43;background:#edf4ef}
+.wbLocal p,.wbLocal .wbFolder{margin:5px 0 8px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.wbLocal .wbFolder{font-size:12px;color:var(--wb-dim);user-select:text}
+.wbLocal .wbB{background:#fff;color:var(--wb-dark)}
+.wbMoving{position:fixed;inset:0;background:#f8faf7;color:#165749;display:grid;place-items:center;z-index:10000;font:600 17px/1.65 var(--sans);padding:26px}
+
+@media(max-height:610px){
+ #reader .readerbar{padding-block:4px}
+ #reader .readerfoot{padding-block:3px}
+ .wbTabs,.wbChatTop{padding-block:3px}
+ .wbTabs .wbB,.wbSendRow .wbB:not(.wbSend){padding-block:3px;min-height:25px}
+ .wbComposer{margin-top:2px}
+ #wbTag{max-height:55px;padding-block:0}
+ #wbPrompt{min-height:40px;padding-block:5px;max-height:85px}
+ .wbSendRow{padding-bottom:4px}
+ .wbScopeBar{padding-block:0}
+ #wbReply .wbReply{margin-block:2px;padding-block:0;display:flex;gap:6px;align-items:center}
+ #wbReply .wbFlex{flex-shrink:0}
+ #wbReply .wbExcerpt{max-height:44px}
+}
+
+/* 对话上下文和教材取页各自控制。 */
+.wbChatTop{container-type:inline-size;padding-inline:12px;gap:4px}
+#wbContext{display:inline-flex;gap:6px;align-items:center;font-size:12px;line-height:1.4;padding:6px;border-radius:8px;white-space:nowrap;color:#3e6255}
+#wbContext i{display:block;width:15px;height:15px;border-radius:50%;background:conic-gradient(#17664f var(--arc,0%),#dae5dd 0);position:relative;flex-shrink:0}
+#wbContext i:after{content:"";position:absolute;inset:3px;border-radius:50%;background:#fffefa}
+#wbContext:hover,#wbContext.hasSummary{background:#e6f1e9;color:#165749}
+#wbContext.hasSummary i:before{content:"";position:absolute;inset:6px;border-radius:50%;background:#165749;z-index:1}
+@container (max-width:350px){.wbChatTop .wbState{font-size:0;gap:0;padding:6px}.wbChatTop .wbSeg .wbB{padding-inline:9px}}
+.wbContextDialog[open]{display:flex;flex-direction:column;overflow:hidden;width:min(560px,calc(100vw - 24px))}
+.wbContextDialog .wbPopBody{min-height:0;overflow-y:auto;scrollbar-width:thin;padding:14px 20px 6px}
+.wbContextDialog .wbPopHead,.wbContextDialog .wbMemActions{flex:none}
+.wbPopup.wbContextDialog .wbMemActions{padding:11px 20px 14px}
+.wbContextDialog #wbStatusMsg{flex:0 0 100%;margin:0;line-height:1.5;overflow-wrap:anywhere;max-height:14vh;overflow:auto}
+.wbContextDialog #wbStatusMsg:empty{display:none}
+.wbMemory{font-size:14px;line-height:1.65}
+.wbMemBook{margin:0 0 13px;font-size:13px;color:var(--wb-dim);overflow-wrap:anywhere}
+.wbMemCard{padding:15px 17px 13px;background:#eff5ef;border-radius:12px}
+.wbMemCard p{color:#536d60;font-size:13px;margin:8px 0 0}
+.wbMemHead,.wbMemActions,.wbTopic{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.wbMemHead span{font-size:12px;font-variant-numeric:tabular-nums;color:#526d62}
+.wbMemHead label{display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer}
+.wbMemHead input{appearance:none;border:0;cursor:pointer;background:#a7b4aa;width:34px;height:20px;margin:0;border-radius:12px;padding:3px}
+.wbMemHead input:before{display:block;content:"";height:14px;width:14px;border-radius:50%;background:white;box-shadow:0 1px 3px #1633282a}
+.wbMemHead input:checked{background:#1e6552}
+.wbMemHead input:checked:before{transform:translateX(14px)}
+.wbMemHead input:focus-visible{outline:2px solid #1e6552;outline-offset:3px}
+.wbPopup .wbMemHead select{width:auto;min-width:0;padding:5px 7px;font-size:13px;background:white}
+.wbMemCard progress{display:block;width:100%;height:5px;background:#d8e5da;border-radius:8px;overflow:hidden;border:0;margin:10px 0 17px;accent-color:#237059}
+.wbMemCard progress::-webkit-progress-bar{background:#d8e5da}
+.wbMemCard progress::-webkit-progress-value{background:#237059;border-radius:8px}
+.wbMemActions{padding-top:13px;border-top:1px solid var(--wb-border)}
+.wbMemActions .wbB{padding:9px 13px}
+.wbMemActions .wbB:disabled,.wbMemHead :disabled{opacity:.5;cursor:default}
+.wbDigest{margin:16px 0 0}
+.wbDigest summary{color:#215a47;font-weight:600;cursor:pointer}
+.wbDigest .wbRich{max-height:34vh;overflow:auto;padding:6px 8px 0 0}
+.wbTopic{margin:1px 0 4px;gap:4px;padding:5px 9px 5px 12px;border-radius:8px;font-size:12px;color:var(--wb-dark);background:#eef5ef}
+.wbTopic .wbB{padding:4px;font-size:12px}
+
+/* Keep the four workspaces within the reader's resizable side pane. */
+.wbTabs{container-type:inline-size;gap:2px;padding-inline:9px}
+.wbTabs .wbB:not(.wbOnly){padding-inline:8px;white-space:nowrap}
+@container (max-width:367px){
+ .wbTabs .wbB:not(.wbOnly){padding-inline:6px;font-size:13px}
+}
+@container (max-width:318px){
+ .wbTabs .wbB:not(.wbOnly){padding-inline:4px;font-size:12px}
+ .wbTabs .wbOnly{width:25px;min-width:25px;padding:4px}
+}
+@media(max-width:1080px){.wbTools .wbB span{display:none}}
+@media(max-width:430px){#reader .wbTools{gap:0;padding-left:3px}.wbTools .wbB{padding:6px}}
+.wbTrTop{padding:11px 16px 9px}
+.wbTrLanguage,.wbTrRow{display:flex;align-items:center;gap:6px}
+.wbTrLanguage{font-size:12px;color:var(--wb-dim)}
+.wbTrLanguage .i{width:13px;height:13px}
+.wbTranslation{container-type:inline-size;padding:3px 16px 18px}
+.wbTrRow{flex-wrap:wrap}
+.wbTranslation .wbB{font-size:12.5px;padding:6px 9px;gap:5px}
+.wbTranslation .wbB:disabled,#wbTrSelect .wbB:disabled{cursor:default;opacity:.48}
+#wbTrSelect{background:var(--wb-pale);border-radius:10px;padding:9px 10px;font-size:12px;color:#486859;line-height:1.5}
+#wbTrSelect>span,.wbTrState>span,.wbTermCard strong{flex:1;min-width:0;overflow-wrap:anywhere}
+#wbTrSelect .wbB:not(.wbGreen){color:#185845}
+.wbTrState,.wbTrError{border:1px solid var(--wb-border);border-radius:10px;font-size:13px;padding:8px 12px;margin-top:10px;color:var(--wb-dark)}
+.wbTrState:before{content:"";border:2px solid #c9ded3;border-top-color:#2e735e;border-radius:50%;width:12px;height:12px;animation:wbTrSpin 1.2s linear infinite}
+@keyframes wbTrSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.wbTrState:before{animation:none}}
+.wbTrError{color:#88432e;border-color:#e9d4bf;background:#fff8ef;overflow-wrap:anywhere}
+.wbTrEmpty{margin-top:8vh;max-width:248px}
+.wbTrEmpty p{margin:10px auto}
+.wbTrHeading{padding:9px 0 4px;color:#254b40}
+.wbTrHeading b{font-size:14px;letter-spacing:.035em}
+.wbTrHeading .wbB{color:#63776f;font-size:12px;padding-inline:6px}
+.wbTrHeading .wbB:last-child{margin-left:auto}
+.wbTrHeading .wbB .i{width:14px;height:14px}
+#wbOriginal{padding:3px 1px 5px;font:16px/1.65 Georgia,"Times New Roman",var(--sans);color:#243b34;user-select:text;cursor:text;overflow-wrap:anywhere;white-space:pre-wrap}
+#wbOriginal:focus-visible{outline:2px solid #a8cabc;outline-offset:3px}
+#wbOriginal::selection,#wbOriginal ::selection,::highlight(wb-term){color:#063f32;background:#bee9d2}
+#wbOriginal .katex{font-size:1em}
+#wbOriginal .katex-display{overflow:auto;max-width:100%;margin:7px 0}
+#wbTrInput{padding:9px 11px;font:16px/1.65 Georgia,"Times New Roman",var(--sans);height:clamp(140px,40vh,500px);background:white;border:1px solid #8bb7a8;border-radius:8px}
+#wbTrSelect,.wbTrState.wbTrRow,#wbBody>.wbTrError{margin:0 16px 5px;flex-shrink:0}
+#wbTrSelect[hidden],#wbTermPanel:empty{display:none}
+#wbTermPanel{border-top:1px solid #dfe9e1;flex:none;padding:10px 15px 12px;max-height:30vh;overflow-y:auto;scrollbar-width:thin}
+#wbTermPanel .wbOnly{min-width:24px;width:24px}
+#wbTermPanel .wbB{font-size:12px}
+#wbTermPanel .wbTrRow{flex-wrap:nowrap}
+#wbTermPanel .wbTrRow .wbB{flex-shrink:0}
+#wbTermPanel .wbTrRow .wbB:disabled{opacity:.55}
+.wbTrEdit{justify-content:flex-end;margin-top:9px}
+.wbTrHint{color:#64796e;font-size:12px;margin:8px 0 3px}
+.wbTermCard{padding:10px 13px;background:#f0f6f1;border:1px solid #dcebe1;border-radius:10px;margin:0}
+.wbTermCard strong{font:600 17px/1.4 Georgia,"Times New Roman",var(--sans);color:#155846}
+.wbMeaning{color:#254239;line-height:1.7;margin-top:4px;user-select:text;overflow-wrap:anywhere}
+.wbTrSource{border-top:1px solid var(--wb-border);margin-top:13px}
+.wbTrSource .wbTrHint{margin:0}
+.wbTrTop .wbB{font-size:12.5px}
+@media(max-height:610px){.wbTrTop{padding-block:5px}.wbTrHeading{padding-block:4px 2px}.wbTrSource{margin-top:8px}#wbTermPanel{padding-block:6px}.wbTermCard{padding:6px 11px}}
+#wbTranslated{font-size:15px;line-height:1.9}
+#wbTranslated p:first-child{margin-top:1px}
+@container (max-width:304px){.wbTrSource .wbTrHint{font-size:11px}.wbTrSource .wbB .i{display:none}}
